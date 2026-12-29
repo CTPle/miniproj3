@@ -286,9 +286,9 @@ data "aws_iam_policy_document" "codepipeline" {
   }
 
   statement {
-    sid       = "RegisterTaskDefinition"
-    effect    = "Allow"
-    actions   = ["ecs:RegisterTaskDefinition", "ecs:TagResource"]
+    sid     = "RegisterTaskDefinition"
+    effect  = "Allow"
+    actions = ["ecs:RegisterTaskDefinition", "ecs:TagResource"]
     resources = [
       "arn:aws:ecs:${var.region}:${data.aws_caller_identity.current.account_id}:task-definition/${var.task_family}",
       "arn:aws:ecs:${var.region}:${data.aws_caller_identity.current.account_id}:task-definition/${var.task_family}:*",
